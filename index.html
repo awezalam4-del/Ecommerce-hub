@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>SellerFlow — E-commerce Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><b>SF</b><div><strong>SellerFlow</strong><small>E-commerce Manager</small></div></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
+    <button class="nav" data-page="orders">▣ Orders</button>
+    <button class="nav" data-page="products">◈ Products</button>
+    <button class="nav" data-page="inventory">▤ Inventory</button>
+    <button class="nav" data-page="expenses">₹ Expenses</button>
+    <button class="nav" data-page="settlements">◫ Settlements</button>
+    <button class="nav" data-page="returns">↩ Returns / RTO</button>
+    <button class="nav" data-page="suppliers">♢ Suppliers</button>
+    <button class="nav" data-page="reports">▥ Reports</button>
+    <button class="nav" data-page="settings">⚙ Settings</button>
+  </nav>
+  <div class="side-foot"><button id="themeBtn" class="ghost">☾ Theme</button><button id="exportBtn" class="ghost">⇩ Backup JSON</button><input id="importFile" type="file" accept=".json" hidden><button id="importBtn" class="ghost">⇧ Restore</button></div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div><h1 id="title">Dashboard</h1><p id="subtitle">Know exactly where your money is going.</p></div>
+  <button class="primary" id="quickAdd">+ Add Order</button>
+</header>
+
+<section id="dashboard" class="page active">
+  <div class="cards">
+    <div class="card"><span>Sales</span><b id="mSales">₹0</b><small id="mSalesSub">0 orders</small></div>
+    <div class="card"><span>Net Profit</span><b id="mProfit">₹0</b><small id="mMargin">0% margin</small></div>
+    <div class="card"><span>Orders</span><b id="mOrders">0</b><small id="mPending">0 pending</small></div>
+    <div class="card"><span>Inventory Value</span><b id="mStock">₹0</b><small id="mLow">0 low-stock</small></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><h2>Revenue vs Profit</h2><small>Last 7 days</small></div></div><div id="salesChart" class="chart"></div></div>
+    <div class="panel"><div class="panel-head"><div><h2>Order Status</h2><small>Current order mix</small></div></div><div id="statusChart" class="donut"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>Top Products</h2><div id="topProducts"></div></div>
+    <div class="panel"><h2>Action Center</h2><div id="alerts"></div></div>
+  </div>
+  <div class="panel"><div class="panel-head"><h2>Recent Orders</h2><button class="link" data-go="orders">View all →</button></div><div id="recentOrders"></div></div>
+</section>
+
+<section id="orders" class="page">
+  <div class="toolbar"><input id="orderSearch" placeholder="Search order, SKU, product..."><select id="orderStatus"><option value="">All status</option><option>Pending</option><option>Shipped</option><option>Delivered</option><option>Returned</option><option>RTO</option><option>Cancelled</option></select><select id="marketFilter"><option value="">All marketplaces</option></select><button class="primary" id="addOrder">+ Add Order</button></div>
+  <div class="panel"><div id="ordersTable"></div></div>
+</section>
+
+<section id="products" class="page">
+  <div class="toolbar"><div><h2>Products</h2><small>Costing, pricing and performance.</small></div><button class="primary" id="addProduct">+ Add Product</button></div>
+  <div class="panel"><div id="productsTable"></div></div>
+</section>
+
+<section id="inventory" class="page">
+  <div class="toolbar"><div><h2>Inventory</h2><small>Stock value, reorder points and movement.</small></div><button class="primary" id="addProduct2">+ Add Product</button></div>
+  <div class="panel"><div id="inventoryTable"></div></div>
+</section>
+
+<section id="expenses" class="page">
+  <div class="toolbar"><div><h2>Expenses</h2><small>Ads, packaging, software, rent and other costs.</small></div><button class="primary" id="addExpense">+ Add Expense</button></div>
+  <div class="panel"><div id="expensesTable"></div></div>
+</section>
+
+<section id="settlements" class="page">
+  <div class="cards">
+    <div class="card"><span>Expected</span><b id="settExpected">₹0</b></div><div class="card"><span>Received</span><b id="settReceived">₹0</b></div><div class="card"><span>Pending</span><b id="settPending">₹0</b></div>
+  </div>
+  <div class="toolbar"><h2>Settlement Tracker</h2><button class="primary" id="addSettlement">+ Add Settlement</button></div>
+  <div class="panel"><div id="settlementsTable"></div></div>
+</section>
+
+<section id="returns" class="page">
+  <div class="cards"><div class="card"><span>Returns</span><b id="returnCount">0</b></div><div class="card"><span>RTO</span><b id="rtoCount">0</b></div><div class="card"><span>Return/RTO Cost</span><b id="returnCost">₹0</b></div></div>
+  <div class="panel"><div id="returnsTable"></div></div>
+</section>
+
+<section id="suppliers" class="page">
+  <div class="toolbar"><div><h2>Suppliers</h2><small>Keep supplier contacts and purchase pricing together.</small></div><button class="primary" id="addSupplier">+ Add Supplier</button></div>
+  <div class="panel"><div id="suppliersTable"></div></div>
+</section>
+
+<section id="reports" class="page">
+  <div class="cards"><div class="card"><span>Revenue</span><b id="rRevenue">₹0</b></div><div class="card"><span>Total Costs</span><b id="rCosts">₹0</b></div><div class="card"><span>Profit</span><b id="rProfit">₹0</b></div><div class="card"><span>Margin</span><b id="rMargin">0%</b></div></div>
+  <div class="grid2"><div class="panel"><h2>Profit Breakdown</h2><div id="breakdown"></div></div><div class="panel"><h2>Marketplace Performance</h2><div id="marketReport"></div></div></div>
+</section>
+
+<section id="settings" class="page">
+  <div class="panel settings"><h2>Business Settings</h2>
+    <label>Business name<input id="businessName" placeholder="My Store"></label>
+    <label>Currency<select id="currency"><option>INR (₹)</option><option>USD ($)</option></select></label>
+    <label>Default marketplace<select id="defaultMarket"><option>Amazon</option><option>Meesho</option><option>Flipkart</option><option>Myntra</option><option>Shopify</option><option>Manual</option></select></label>
+    <button class="primary" id="saveSettings">Save settings</button>
+    <hr><h3>Marketplace charge defaults</h3><p class="muted">Configure approximate referral/commission and logistics assumptions per order. Actual marketplace fees vary by category and seller program, so treat these as your own bookkeeping inputs.</p>
+    <div id="feeSettings"></div>
+  </div>
+</section>
+
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Add</h2><button id="closeModal">×</button></div><form id="form"></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</main>
+</body>
+</html>
